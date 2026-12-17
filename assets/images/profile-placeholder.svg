@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 580" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="30" y1="20" x2="430" y2="580" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#302044"/>
+      <stop offset="1" stop-color="#12101A"/>
+    </linearGradient>
+    <linearGradient id="silhouette" x1="128" y1="145" x2="361" y2="516" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C4B5FD"/>
+      <stop offset=".48" stop-color="#8E63BD"/>
+      <stop offset="1" stop-color="#423052"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(1 270 -218 0 233 237)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9B5AD4" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#9B5AD4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h480v580H0z"/>
+  <path fill="url(#glow)" d="M0 0h480v580H0z"/>
+  <path stroke="#D7C6F4" stroke-opacity=".14" d="M39 0v580M441 0v580M0 72h480M0 520h480"/>
+  <circle cx="238" cy="235" r="99" fill="url(#silhouette)" opacity=".92"/>
+  <path fill="url(#silhouette)" d="M56 580c10-118 84-189 182-189s172 71 186 189H56Z"/>
+  <path stroke="#E4D7F8" stroke-opacity=".44" stroke-width="2" d="M163 240c4 46 33 82 75 82s72-36 77-82"/>
+  <circle cx="202" cy="229" r="5" fill="#17111F"/>
+  <circle cx="278" cy="229" r="5" fill="#17111F"/>
+  <path stroke="#34243F" stroke-linecap="round" stroke-width="5" d="M219 272c12 10 27 10 39 0"/>
+  <path stroke="#DCCCF5" stroke-opacity=".37" d="M125 580c16-65 55-109 113-109s98 44 117 109"/>
+  <text x="24" y="46" fill="#E8DDFC" fill-opacity=".72" font-family="sans-serif" font-size="10" letter-spacing="3">PROFILE IMAGE PLACEHOLDER</text>
+  <text x="24" y="553" fill="#D9C7F2" fill-opacity=".68" font-family="sans-serif" font-size="10" letter-spacing="2">REPLACE WITH YOUR PHOTO</text>
+</svg>
