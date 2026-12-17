@@ -1,0 +1,13 @@
+{
+  "name": "bhavya-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bhavya Dave's personal developer portfolio and contact API",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

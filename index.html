@@ -200,8 +200,9 @@
             <label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
             <label for="contact-subject">Subject</label><input id="contact-subject" name="subject" type="text" placeholder="What's this about?" required>
             <label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="4" placeholder="Tell me a little more..." required></textarea>
+            <div class="form-trap" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <button class="button button-primary form-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite">Demo form only: message delivery is not configured. Connect a backend or email service to receive submissions.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite">Messages are sent by the contact service. If it is unavailable, a direct email option will appear.</p>
           </form>
         </div>
       </div>

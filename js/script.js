@@ -97,7 +97,60 @@ if (contactForm && formStatus) {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
 
-    formStatus.textContent = "Your message passed the form checks, but was not sent. Connect a backend or email service to enable delivery.";
-    formStatus.classList.add("is-success");
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const formData = new FormData(contactForm);
+    const message = Object.fromEntries(formData.entries());
+
+    submitButton.disabled = true;
+    contactForm.setAttribute("aria-busy", "true");
+    formStatus.classList.remove("is-success", "is-error");
+    formStatus.textContent = "Sending your message...";
+
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(message),
+    })
+      .then(async (response) => {
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          if (response.status === 404) {
+            throw new Error("The contact service is not deployed on this website yet.");
+          }
+          throw new Error("The contact service returned an invalid response.");
+        }
+
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error("The contact service returned an invalid response.");
+        }
+        if (!response.ok) {
+          throw new Error(result.error || "Your message could not be sent.");
+        }
+        formStatus.textContent = "Thanks! Your message has been sent. I’ll get back to you soon.";
+        formStatus.classList.add("is-success");
+        contactForm.reset();
+      })
+      .catch((error) => {
+        const errorMessage = error instanceof TypeError
+          ? "Couldn't connect to the contact service."
+          : error.message;
+        const fallbackSubject = encodeURIComponent(message.subject);
+        const fallbackBody = encodeURIComponent(
+          `Name: ${message.name}\nEmail: ${message.email}\n\n${message.message}`,
+        );
+        formStatus.replaceChildren(document.createTextNode(`${errorMessage} `));
+        const emailLink = document.createElement("a");
+        emailLink.href = `mailto:bhavyadave37@gmail.com?subject=${fallbackSubject}&body=${fallbackBody}`;
+        emailLink.textContent = "Email me directly";
+        formStatus.append(emailLink, document.createTextNode(" to send your message."));
+        formStatus.classList.add("is-error");
+      })
+      .finally(() => {
+        submitButton.disabled = false;
+        contactForm.removeAttribute("aria-busy");
+      });
   });
 }

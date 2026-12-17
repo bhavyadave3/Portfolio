@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bhavya-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_EMAIL
+        value: bhavyadave37@gmail.com
+      - key: EMAIL_FROM
+        value: "Portfolio Contact <onboarding@resend.dev>"

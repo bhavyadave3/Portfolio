@@ -244,9 +244,13 @@ h2 { margin-bottom: 0; font-size: clamp(35px, 4vw, 49px); line-height: 1.12; let
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: #696374; }
 .contact-form input:focus, .contact-form textarea:focus { border-color: rgba(174,123,233,.65); box-shadow: 0 0 0 3px rgba(147,51,234,.1); }
 .contact-form textarea { min-height: 95px; resize: vertical; }
+.form-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 .form-submit { width: 100%; margin-top: 16px; }
+.form-submit:disabled { cursor: wait; opacity: .7; transform: none; }
 .form-status { margin: 12px 0 0; color: #948a9f; font-size: 9px; line-height: 1.7; }
 .form-status.is-success { color: #d8c0f5; }
+.form-status.is-error { color: #f0a8ae; }
+.form-status a { color: #e0c3ff; text-decoration: underline; text-underline-offset: 2px; }
 
 .site-footer { padding-block: 25px 16px; border-top: 1px solid rgba(255,255,255,.07); background: #08080d; }
 .footer-main { min-height: 53px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
